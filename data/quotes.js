@@ -301,7 +301,7 @@ export function formatDisplayQuote(text) {
     .replace(/[“”„‟]/g, '"')
     .replace(/…/g, "...")
     .replace(/[–—−]/g, "-")
-    .replace(/[^A-Z0-9 !@#$()\-+&=;:'"%,./?]/g, "")
+    .replace(/[^A-Z0-9 !@#$()\-+&=;:'"%,./?♥]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
