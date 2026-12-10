@@ -229,11 +229,15 @@ function isFirstFifteenMinutes() {
 
   return Number(values.minute) < 15;
 }
+
 function convertTextToCharacters(text) {
-  return [...text.toUpperCase()].map(
-    (character) => character === " " ? "BLANK" : character
-  );
+  return [...text.toUpperCase()].map((character) => {
+    if (character === " ") return "BLANK";
+    if (character === "♥") return "HEART";
+    return character;
+  });
 }
+
 
 function addContent(grid, content) {
   const result = grid.map((row) => [...row]);
