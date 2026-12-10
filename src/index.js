@@ -1139,8 +1139,39 @@ addContent(
 
 }
 
+
 else {
-  const dashboardGrid = createGrid();
+  let dashboardGrid = createGrid();
+
+  try {
+    const savedArtwork = getSavedDayArtwork();
+    const currentDate = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+
+    if (savedArtwork) {
+      const dayArtwork = JSON.parse(savedArtwork);
+
+      if (
+        dayArtwork.date === currentDate &&
+        Array.isArray(dayArtwork.rawCharacters) &&
+        dayArtwork.rawCharacters.length === 3 &&
+        dayArtwork.rawCharacters.every(
+          row => Array.isArray(row) && row.length === 15
+        )
+      ) {
+        dashboardGrid = dayArtwork.rawCharacters.map(
+          row => [...row]
+        );
+      }
+    }
+  } catch (error) {
+    console.warn("Unable to reuse daytime artwork", error);
+  }
+
 
   const dashboardLines = [
     formatDailyNetEnergy(
@@ -1169,11 +1200,13 @@ const characters = line
     character === " " ? "BLANK" : character
   );
 
-  updatedGrid[index].splice(
-    0,
-    characters.length,
-    ...characters
-  );
+
+characters.forEach((character, column) => {
+  if (column < 15 && character !== "BLANK") {
+    updatedGrid[index][column] = character;
+  }
+});
+
 });
 characterCodes = compilePattern(
   addTime(updatedGrid)
